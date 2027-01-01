@@ -27,8 +27,11 @@
   }
   figure { margin:18px 0 0; text-align:center; }
   img {
-    max-width:100%; height:auto; border:6px solid var(--yellow); border-radius:8px;
-    box-shadow:0 3px 8px rgba(0,0,0,.3);
+  width:420px; max-width:100%;
+  aspect-ratio:3 / 4;          /* same shape on both pages */
+  object-fit:cover;            /* fills the frame without stretching */
+  border:6px solid var(--yellow); border-radius:8px;
+  box-shadow:0 3px 8px rgba(0,0,0,.3);
   }
   h2 { color:var(--magenta); font-size:1.5rem; padding-bottom:6px; border-bottom:4px solid var(--saffron); }
   p, li { font-size:1.02rem; line-height:1.65; }
