@@ -79,6 +79,24 @@
     gap:20px; width:calc(100% - 30px);
   }
   .painting-row .title { flex:1; font-weight:700; font-size:1.1rem; color:var(--magenta); }
+  
+  /* Animated click-hand before the painting title */
+ .painting-row .title::before {
+  content: "👉";
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 1.4rem;
+  animation: pointTap 1s ease-in-out infinite;
+ }
+  @keyframes pointTap {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(8px) scale(1.15); }
+  }
+.painting-row:hover .title::before { animation-duration: .4s; }
+ @media (prefers-reduced-motion: reduce) {
+  .painting-row .title::before { animation: none; }
+ }
+
   .painting-row img {
     height:130px; width:auto; max-width:40%; object-fit:cover;
     border:5px solid var(--yellow); border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,.3);
