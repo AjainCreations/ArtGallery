@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,50 +5,100 @@ html
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>P1: Mayur Yugal | Ajain Creations</title>
 <style>
-  body { margin:0; font-family:'Segoe UI',Tahoma,sans-serif; background:#f7f9fc; color:#283647; }
-  header, footer { background:#154360; color:#fff; padding:15px; text-align:center; }
-  main { max-width:900px; margin:auto; padding:20px; }
-  img { max-width:100%; border:6px solid #f4c430; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-  h2 { color:#1f497d; border-bottom:3px solid #1f497d; padding-bottom:5px; }
-  p { line-height:1.6; }
+  :root {
+    --magenta:#8e1b6b; --yellow:#f4c430; --saffron:#f39c12;
+    --green:#2e9b4f; --blue:#1565c0; --cream:#fff8e7; --ink:#3b1f3b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:var(--cream); color:var(--ink); }
+
+  header {
+    background:linear-gradient(135deg,var(--magenta),#c2185b 55%,var(--saffron));
+    color:#fff; text-align:center; padding:22px 15px 18px;
+    border-bottom:8px solid var(--yellow);
+  }
+  header h1 { margin:0; font-size:1.8rem; text-shadow:2px 2px 4px rgba(0,0,0,.35); }
+  header p { margin:6px 0 0; color:var(--yellow); font-style:italic; }
+
+  main {
+    max-width:900px; margin:22px auto; padding:10px 26px 26px; background:#fff;
+    border:4px solid var(--magenta); border-radius:16px;
+    box-shadow:0 6px 16px rgba(21,101,192,.2);
+  }
+  figure { margin:18px 0 0; text-align:center; }
+  img {
+    max-width:100%; height:auto; border:6px solid var(--yellow); border-radius:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,.3);
+  }
+  h2 { color:var(--magenta); font-size:1.5rem; padding-bottom:6px; border-bottom:4px solid var(--saffron); }
+  p, li { font-size:1.02rem; line-height:1.65; }
+  p { text-align:justify; }
+  b { color:var(--magenta); }
+  ul { padding-left:20px; }
+  li { margin-bottom:8px; text-align:justify; }
+
+  .close-btn {
+    display:inline-block; margin-top:10px; padding:10px 24px; font-size:16px; font-weight:bold;
+    color:#fff; background:linear-gradient(135deg,var(--magenta),var(--saffron));
+    border:none; border-radius:30px; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,.25);
+    transition:transform .2s;
+  }
+  .close-btn:hover { transform:scale(1.07); }
+
+  footer {
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    color:#fff; text-align:center; padding:14px; border-top:8px solid var(--yellow);
+  }
+  footer p { margin:0; text-align:center; }
 </style>
 </head>
 <body>
-<header><h1>Mayur Yugal (मयूर युगल): "The Peacock Pair"</h1><p> by Dr. Arti Jain</p></header>
+
+<header>
+  <h1>Mayur Yugal (मयूर युगल): "The Peacock Pair"</h1>
+  <p>by Dr. Arti Jain</p>
+</header>
+
 <main>
-  <img src="p1-mayur-yugal.jpeg" alt="Madhubani painting of two peacocks sharing one crowned head above a lotus mandala">
+  <figure>
+    <img src="p1-mayur-yugal.jpeg" alt="Madhubani painting of two peacocks sharing one crowned head above a lotus mandala">
+  </figure>
+
   <h2>Composition</h2>
-  <p>
-      Two peacocks face outward with their wings spread, and they join at the center in a single head. 
-	  The head has a pink beak, a large almond-shaped eye, and a blue crest of small segments. 
-	  At the base, a red-and-pink lotus at its core, with rings of zigzag and dotted patterns around it.
-	  Behind the birds, the tail feathers fan out in multi-color bands, filled with fine parallel lines. 
-	  Rows of blue eye-shaped feather motifs run along them. 
-	  Each wing has a large blue eye and is striped in white, blue, and black, with dense line work between the stripes.
-  </p>
-  <h2>Border and frame</h2>
-  <p>
-     A yellow border runs around the painting, with a black vine of green leaves winding through it. 
-     A magenta-purple margin frames the whole artwork. 
-	 The colors contrast strongly, so the central birds stand out.
-  </p>
+  <p>Two peacocks face outward with their wings spread, and they join at the center in a single head.
+  The head has a pink beak, a large almond-shaped eye, and a blue crest of small segments.
+  At the base, a red-and-pink lotus forms the core, ringed by zigzag and dotted patterns.
+  Behind the birds, the tail feathers fan out in multi-color bands filled with fine parallel lines,
+  and rows of blue eye-shaped feather motifs run along them.
+  Each wing has a large blue eye and is striped in white, blue, and black, with dense line work between the stripes.</p>
+
+  <h2>Border and Frame</h2>
+  <p>A yellow border runs around the painting, with a black vine of green leaves winding through it.
+  A magenta-purple margin frames the whole artwork.
+  The strong color contrast makes the central birds stand out.</p>
+
   <h2>Style and Technique</h2>
-  <p>
-	 The painting follows the Madhubani principles of double outlines, bold black lines, flat color with no shading, and very little empty space. 
-	 A hallmark of the style is drawing two parallel outlines and filling the gap between them with fine hatching. 
-	 The work combines two of the tradition's main styles. 
-	 The bright flat color is typical of Bharni. 
-	 The fine hatching on the wings and feathers is typical of Kachni.
-  </p>
+  <p>The painting follows the Madhubani principles of double outlines, bold black lines, flat color with no shading,
+  and very little empty space. A hallmark of the style is drawing two parallel outlines and filling the gap between them with fine hatching.
+  The work combines two of the tradition's main styles: the bright flat color is typical of <b>Bharni</b>,
+  and the fine hatching on the wings and feathers is typical of <b>Kachni</b>.</p>
+
   <h2>Symbolism</h2>
-  <p>
-	 Peacock: Madhubani tradition links it to love, beauty, and prosperity, and a pair of peacocks is said to symbolize eternity, love, and prosperity.
-	 Lotus: It symbolizes purity, divinity, and spiritual growth, and is often associated with wealth and prosperity.
-	 Shared Head: This is my own design, and it suits themes of unity and one shared vision. 
-     		      The art-historical sources above do not describe this motif, so the meaning comes from self-composition.
-  </p>
-  <p><a href="javascript:window.close()">Close this window</a></p>
+  <ul>
+    <li><b>Peacock:</b> Madhubani tradition links it to love, beauty, and prosperity, and a pair of peacocks is said to symbolize eternity, love, and prosperity.</li>
+    <li><b>Lotus:</b> It symbolizes purity, divinity, and spiritual growth, and is often associated with wealth and prosperity.</li>
+    <li><b>Shared head:</b> This motif is the artist's own design rather than a traditional one. It expresses unity and one shared vision.</li>
+  </ul>
+
+  <button type="button" class="close-btn"
+    onclick="if (window.opener) { window.close(); } else { window.location.href = 'index.html'; }">
+    Close this window
+  </button>
 </main>
-<footer><p>&copy; 2027 Dr. Arti Jain, AjainCreations</p></footer>
+
+<footer>
+  <p>&copy; 2027 Dr. Arti Jain, AjainCreations. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
