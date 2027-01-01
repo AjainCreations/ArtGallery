@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>P2: Matsya Yugal | AjainCreations</title>
+<title>Matsya Yugal | AjainCreations</title>
+<meta name="description" content="Matsya Yugal (The Fish Pair), a hand-painted Madhubani artwork by Dr. Arti Jain.">
+<meta property="og:title" content="Matsya Yugal: The Fish Pair | AjainCreations">
+<meta property="og:image" content="https://ajaincreations.github.io/ArtGallery/images/p2-matsya-yugal.jpg">
 <style>
   :root {
     --magenta:#8e1b6b; --yellow:#f4c430; --saffron:#f39c12;
@@ -26,14 +29,14 @@
     box-shadow:0 6px 16px rgba(21,101,192,.2);
   }
   figure { margin:18px 0 0; text-align:center; }
-  img {
-  width:auto;                   /* the image's own proportions */
-  max-width:min(100%, 600px);   /* shrinks only if the screen is narrow, and never exceeds 600px */
-  height:auto;
-  border:6px solid var(--yellow);
-  border-radius:8px;
-  box-shadow:0 3px 8px rgba(0,0,0,.3);
- }
+  figure img {
+    width:auto;
+    max-width:min(100%, 600px);
+    height:auto;
+    border:6px solid var(--yellow);
+    border-radius:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,.3);
+  }
   h2 { color:var(--magenta); font-size:1.5rem; padding-bottom:6px; border-bottom:4px solid var(--saffron); }
   p, li { font-size:1.02rem; line-height:1.65; }
   p { text-align:justify; }
@@ -41,58 +44,67 @@
   ul { padding-left:20px; }
   li { margin-bottom:8px; text-align:justify; }
 
+  .actions { text-align:center; margin-top:24px; }
   .close-btn {
-    display:inline-block; margin-top:10px; padding:10px 24px; font-size:16px; font-weight:bold;
+    display:inline-block; padding:10px 24px; font-size:16px; font-weight:bold;
     color:#fff; background:linear-gradient(135deg,var(--magenta),var(--saffron));
     border:none; border-radius:30px; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,.25);
     transition:transform .2s;
   }
   .close-btn:hover { transform:scale(1.07); }
+  .close-btn:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
 
   footer {
     background:linear-gradient(135deg,var(--blue),var(--green));
     color:#fff; text-align:center; padding:14px; border-top:8px solid var(--yellow);
   }
   footer p { margin:0; text-align:center; }
+
+  @media (max-width:600px) {
+    header h1 { font-size:1.4rem; }
+    main { margin:14px 10px; padding:8px 16px 20px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Matsya Yugal (मत्स्य युगल): "The Fish Pair"</h1>
-  <p><center>Dr. Arti Jain </center></p>
+  <p>Dr. Arti Jain</p>
 </header>
 
 <main>
   <figure>
-    <img src="../images/p2-matsya-yugal.jpg" alt="Madhubani painting of two fish swim in a circle">
+    <img src="../images/p2-matsya-yugal.jpg" alt="Madhubani painting of two fish swimming head to tail in a circle, surrounded by blue waves and red floral corner motifs">
   </figure>
 
- <h2>About This Painting</h2>
- <p><b>Two fish</b> swim head to tail in a circle, their bodies forming a <b>single ring</b>
-   at the center. Scalloped scales with blue and maroon dots cover them, and a ring of dots encloses the pair.
-   Blue waves fill the background, red fan-shaped floral motifs mark the four corners,
-   and a zigzag border frames the whole work.</p>
+  <h2>About This Painting</h2>
+  <p><b>Two fish</b> swim head to tail in a circle, their bodies forming a <b>single ring</b>
+     at the center. Scalloped scales with blue and maroon dots cover them, and a ring of dots encloses the pair.
+     Blue waves fill the background, red fan-shaped floral motifs mark the four corners,
+     and a zigzag border frames the whole work.</p>
 
-<h2>Style and Technique</h2>
-<p>Painted in the Madhubani tradition with double outlines, bold black lines, and dense pattern work.
-   The bright fills of red, blue, green, and orange reflect the <b>Bharni</b> style,
-   and the fine cross-hatching in the fins and corner motifs reflects the <b>Kachni</b> style.</p>
+  <h2>Style and Technique</h2>
+  <p>Painted in the Madhubani tradition with double outlines, bold black lines, and dense pattern work.
+     The bright fills of red, blue, green, and orange reflect the <b>Bharni</b> style,
+     and the fine cross-hatching in the fins and corner motifs reflects the <b>Kachni</b> style.</p>
 
-<h2>Symbolism</h2>
-<ul>
-  <li><b>Fish:</b> In Madhubani art, fish are associated with fertility, good fortune, and prosperity.</li>
-  <li><b>Circular Form:</b> The fish chase each other in an endless loop, which expresses
-      continuity and the cycle of life.</li>
-  <li><b>Water Pattern:</b> The blue waves suggest flow, calm, and abundance.</li>
-  <li><b>Paired Composition:</b> This arrangement is the <b>artist (Dr. Arti Jain) own design</b>
-      rather than a traditional one, and it expresses harmony and togetherness.</li>
-</ul>
+  <h2>Symbolism</h2>
+  <ul>
+    <li><b>Fish:</b> In Madhubani art, fish are associated with fertility, good fortune, and prosperity.</li>
+    <li><b>Circular Form:</b> The fish chase each other in an endless loop, which expresses
+        continuity and the cycle of life.</li>
+    <li><b>Water Pattern:</b> The blue waves suggest flow, calm, and abundance.</li>
+    <li><b>Paired Composition:</b> This arrangement is the <b>artist's own design</b> (Dr. Arti Jain)
+        rather than a traditional one, and it expresses harmony and togetherness.</li>
+  </ul>
 
-  <button type="button" class="close-btn"
-    onclick="if (window.opener) { window.close(); } else { window.location.href = '../index.html'; }">
-    Close this window
-  </button>
+  <div class="actions">
+    <button type="button" class="close-btn"
+      onclick="if (window.opener) { window.close(); } else { window.location.href = '../index.html'; }">
+      Close this window
+    </button>
+  </div>
 </main>
 
 <footer>
