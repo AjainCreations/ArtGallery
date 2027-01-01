@@ -27,16 +27,13 @@
   }
   figure { margin:18px 0 0; text-align:center; }
   img {
-  width:420px;
-  max-width:100%;
+  width:auto;              /* use the image's own proportions */
+  max-width:100%;          /* shrink only if the screen is narrower */
   height:auto;
-  aspect-ratio:3 / 4;
-  object-fit:contain;
-  background:var(--cream);
   border:6px solid var(--yellow);
   border-radius:8px;
   box-shadow:0 3px 8px rgba(0,0,0,.3);
-  }
+ }
   h2 { color:var(--magenta); font-size:1.5rem; padding-bottom:6px; border-bottom:4px solid var(--saffron); }
   p, li { font-size:1.02rem; line-height:1.65; }
   p { text-align:justify; }
