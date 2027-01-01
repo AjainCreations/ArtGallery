@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>P1: Mayur Yugal | AjainCreations</title>
+<style>
+  :root {
+    --magenta:#8e1b6b; --yellow:#f4c430; --saffron:#f39c12;
+    --green:#2e9b4f; --blue:#1565c0; --cream:#fff8e7; --ink:#3b1f3b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:var(--cream); color:var(--ink); }
+
+  header {
+    background:linear-gradient(135deg,var(--magenta),#c2185b 55%,var(--saffron));
+    color:#fff; text-align:center; padding:22px 15px 18px;
+    border-bottom:8px solid var(--yellow);
+  }
+  header h1 { margin:0; font-size:1.8rem; text-shadow:2px 2px 4px rgba(0,0,0,.35); }
+  header p { margin:6px 0 0; color:var(--yellow); font-style:italic; }
+
+  main {
+    max-width:900px; margin:22px auto; padding:10px 26px 26px; background:#fff;
+    border:4px solid var(--magenta); border-radius:16px;
+    box-shadow:0 6px 16px rgba(21,101,192,.2);
+  }
+  figure { margin:18px 0 0; text-align:center; }
+  img {
+    max-width:100%; height:auto; border:6px solid var(--yellow); border-radius:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,.3);
+  }
+  h2 { color:var(--magenta); font-size:1.5rem; padding-bottom:6px; border-bottom:4px solid var(--saffron); }
+  p, li { font-size:1.02rem; line-height:1.65; }
+  p { text-align:justify; }
+  b { color:var(--magenta); }
+  ul { padding-left:20px; }
+  li { margin-bottom:8px; text-align:justify; }
+
+  .close-btn {
+    display:inline-block; margin-top:10px; padding:10px 24px; font-size:16px; font-weight:bold;
+    color:#fff; background:linear-gradient(135deg,var(--magenta),var(--saffron));
+    border:none; border-radius:30px; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,.25);
+    transition:transform .2s;
+  }
+  .close-btn:hover { transform:scale(1.07); }
+
+  footer {
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    color:#fff; text-align:center; padding:14px; border-top:8px solid var(--yellow);
+  }
+  footer p { margin:0; text-align:center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mayur Yugal (मयूर युगल): "The Peacock Pair"</h1>
+  <p><center>Dr. Arti Jain </center></p>
+</header>
+
+<main>
+  <figure>
+    <img src="../images/p1-mayur-yugal.jpeg" alt="Madhubani painting of two peacocks sharing one crowned head above a lotus mandala">
+  </figure>
+
+  <h2>About This Painting</h2>
+  <p><b>Two peacocks</b> face outward with wings spread and join at the center in a <b>single crowned head</b> above a red-and-pink lotus.
+     Their tail feathers fan out in bands of color, filled with fine lines and blue eye-shaped motifs,
+     and a yellow vine border and magenta margin frame the whole work.</p>
+   
+  <h2>Style and Technique</h2>
+  <p>Painted in the Madhubani tradition with double outlines, bold black lines, and flat color. 
+    The bright fills reflect the <b>Bharni</b> style, and the fine hatching reflects the <b>Kachni</b> style.</p>
+
+
+  <h2>Symbolism</h2>
+  <ul>
+    <li><b>Peacock:</b> The peacock pair symbolizes love, beauty, and prosperity.</li>
+    <li><b>Lotus:</b> It is associated with purity and growth.</li>
+    <li><b>Shared Head:</b> This motif is the <b>artist (Dr. Arti Jain) own design</b> rather than a traditional one, which expresses 
+      unity and one shared vision.</li>
+  </ul>
+
+  <button type="button" class="close-btn"
+    onclick="if (window.opener) { window.close(); } else { window.location.href = '../index.html'; }">
+    Close this window
+  </button>
+</main>
+
+<footer>
+  <p>&copy; 2027 Dr. Arti Jain, AjainCreations. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
