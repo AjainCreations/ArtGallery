@@ -14,6 +14,8 @@
     --green:#2e9b4f; --blue:#1565c0; --cream:#fff8e7; --ink:#3b1f3b;
   }
   * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  h2[id], h3[id], section[id] { scroll-margin-top:16px; }
   body {
     margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
     background:var(--cream); color:var(--ink);
@@ -40,13 +42,40 @@
   #leftPane h2 { margin-top:0; }
   #leftPane ul { list-style:none; padding:0; margin:0; }
   #leftPane li { margin:8px 0; }
-  #leftPane li a {
+
+  /* Top-level items */
+  #leftPane > ul > li > a {
     display:block; padding:10px 14px; border-radius:10px; font-weight:600;
     color:#fff; background:var(--blue); transition:transform .2s, background .2s;
   }
-  #leftPane li:nth-child(2) a { background:var(--green); }
-  #leftPane li:nth-child(3) a { background:var(--saffron); }
-  #leftPane li a:hover { transform:translateX(6px); text-decoration:none; background:var(--magenta); }
+  #leftPane > ul > li:nth-child(2) > a { background:var(--green); }
+  #leftPane > ul > li:nth-child(3) > a { background:var(--saffron); }
+  #leftPane > ul > li > a:hover {
+    transform:translateX(6px); text-decoration:none; background:var(--magenta);
+  }
+
+  /* Sub-list under Madhubani Paintings */
+  #leftPane .sub-list {
+    margin:8px 0 4px 18px;
+    padding-left:14px;
+    border-left:3px solid var(--green);
+  }
+  #leftPane .sub-list li { margin:4px 0; position:relative; }
+  #leftPane .sub-list li::before {
+    content:""; position:absolute; left:-14px; top:50%;
+    width:10px; border-top:3px solid var(--green);
+  }
+  #leftPane .sub-list li a {
+    display:block; padding:6px 12px; border-radius:8px;
+    font-size:.92rem; font-weight:500;
+    color:var(--ink); background:#e8f5ec;
+    border:1px solid var(--green);
+    transition:transform .2s, background .2s, color .2s;
+  }
+  #leftPane .sub-list li a:hover {
+    transform:translateX(4px); text-decoration:none;
+    background:var(--green); color:#fff;
+  }
 
   .left-photo { margin-top:auto; align-self:center; text-align:center; padding-top:25px; }
   .left-photo img {
@@ -178,7 +207,7 @@
 
     <section id="paintings">
       <h2>Madhubani Paintings</h2>
-      <h3>Twin Paintings</h3>
+      <h3 id="twin">Twin Paintings</h3>
 
       <a class="painting-row" href="paintings/p1-mayur-yugal.html"
          onclick="window.open(this.href,'p1-mayur-yugal','width=900,height=700,scrollbars=yes'); return false;">
@@ -207,7 +236,7 @@
           The design carries a message of <b>harmony, continuity, and prosperity</b>.</p>
       </details>
 
-       <h3>Triplet Paintings</h3>
+       <h3 id="triplet">Triplet Paintings</h3>
     </section>
 
     <section id="contact">
