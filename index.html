@@ -78,6 +78,14 @@
     display:flex; align-items:center; justify-content:space-between;
     gap:20px; width:calc(100% - 30px);
   }
+
+  .painting-row {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; width:calc(100% - 30px);
+  margin-top:45px;
+  }
+ .painting-row:first-of-type { margin-top:10px; }
+  
   .painting-row .title { flex:1; font-weight:700; font-size:1.1rem; color:var(--magenta); }
   
   /* Animated click-hand before the painting title */
@@ -97,10 +105,12 @@
   .painting-row .title::before { animation: none; }
  }
 
-  .painting-row img {
-    height:130px; width:auto; max-width:40%; object-fit:cover;
-    border:5px solid var(--yellow); border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,.3);
-    transition:transform .3s;
+ .painting-row img {
+  width:200px; height:260px;       /* same size for every painting */
+  max-width:40%;
+  object-fit:cover;                /* fills the box without stretching */
+  border:5px solid var(--yellow); border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,.3);
+  transition:transform .3s;
   }
   .painting-row img:hover { transform:scale(1.06) rotate(-1deg); }
 
@@ -181,13 +191,11 @@
              and prosperity</b>.</p>
       </details> 
 
-      <a class="painting-row" href="paintings/p2-matsya-yugal.html"
+        <a class="painting-row" href="paintings/p2-matsya-yugal.html"
              onclick="window.open(this.href,'p2-matsya-yugal','width=900,height=700,scrollbars=yes'); return false;">
             <img src="images/p2-matsya-yugal.jpg" alt="Madhubani painting of two fish swim in circle">
             <span class="title"><u>Matsya Yugal (मत्स्य युगल): "The Fish Pair"</u></span>
         </a>
-      <p></p>
-      <p></p>
       <details>
         <summary><b>Overview</b></summary>        
         <p style="text-align: justify;">This is a hand-painted Madhubani (Mithila) work in which <b>two fish swim</b> 
