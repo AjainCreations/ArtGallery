@@ -106,9 +106,10 @@
  }
 
  .painting-row img {
-  width:200px; height:260px;       /* same size for every painting */
+  width:200px; height:260px;       /* same box for every painting */
   max-width:40%;
-  object-fit:cover;                /* fills the box without stretching */
+  object-fit:contain;              /* shows the whole image, no trimming */
+  background:var(--cream);         /* fills any empty space neatly */
   border:5px solid var(--yellow); border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,.3);
   transition:transform .3s;
   }
