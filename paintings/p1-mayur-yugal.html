@@ -3,32 +3,123 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
 <title>Mayur Yugal | AjainCreations</title>
-<meta name="description" content="Mayur Yugal (The Peacock Pair), a hand-painted Madhubani artwork by Dr. Arti Jain.">
-<meta property="og:title" content="Mayur Yugal: The Peacock Pair | AjainCreations">
-<meta property="og:image" content="https://ajaincreations.github.io/ArtGallery/images/p1-mayur-yugal.jpeg">
+
+<meta name="description"
+      content="Mayur Yugal (The Peacock Pair), a hand-painted Madhubani artwork by Dr. Arti Jain.">
+
+<meta property="og:title"
+      content="Mayur Yugal: The Peacock Pair | AjainCreations">
+
+<meta property="og:description"
+      content="Mayur Yugal (The Peacock Pair), a hand-painted Madhubani artwork by Dr. Arti Jain.">
+
+<meta property="og:image"
+      content="https://ajaincreations.github.io/ArtGallery/images/p1-mayur-yugal.jpeg">
+
 <style>
   :root {
-    --magenta:#8e1b6b; --yellow:#f4c430; --saffron:#f39c12;
-    --green:#2e9b4f; --blue:#1565c0; --cream:#fff8e7; --ink:#3b1f3b;
+    --magenta:#8e1b6b;
+    --yellow:#f4c430;
+    --saffron:#f39c12;
+    --green:#2e9b4f;
+    --blue:#1565c0;
+    --cream:#fff8e7;
+    --ink:#3b1f3b;
   }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:var(--cream); color:var(--ink); }
 
+  *,
+  *::before,
+  *::after {
+    box-sizing:border-box;
+  }
+
+  body {
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+
+  /* Header */
   header {
-    background:linear-gradient(135deg,var(--magenta),#c2185b 55%,var(--saffron));
-    color:#fff; text-align:center; padding:22px 15px 18px;
+    background:linear-gradient(
+      135deg,
+      var(--magenta),
+      #c2185b 55%,
+      var(--saffron)
+    );
+    color:#fff;
+    text-align:center;
+    padding:22px 15px 18px;
     border-bottom:8px solid var(--yellow);
   }
-  header h1 { margin:0; font-size:1.8rem; text-shadow:2px 2px 4px rgba(0,0,0,.35); }
-  header p { margin:6px 0 0; color:var(--yellow); font-style:italic; text-align:center; }
 
+  header h1 {
+    margin:0;
+    font-size:1.8rem;
+    line-height:1.5;
+    text-shadow:2px 2px 4px rgba(0,0,0,.35);
+  }
+
+  header p {
+    margin:6px 0 0;
+    color:var(--yellow);
+    font-style:italic;
+    text-align:center;
+  }
+
+  /* Language buttons */
+  .language-switch {
+    display:flex;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:8px;
+    max-width:900px;
+    margin:0 auto 18px;
+  }
+
+  .language-btn {
+    min-height:44px;
+    padding:8px 18px;
+    border:2px solid var(--yellow);
+    border-radius:24px;
+    background:transparent;
+    color:#fff;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .language-btn:hover,
+  .language-btn[aria-pressed="true"] {
+    background:var(--yellow);
+    color:var(--ink);
+  }
+
+  .language-btn:focus-visible {
+    outline:3px solid #fff;
+    outline-offset:4px;
+  }
+
+  /* Main panel */
   main {
-    max-width:900px; margin:22px auto; padding:10px 26px 26px; background:#fff;
-    border:4px solid var(--magenta); border-radius:16px;
+    max-width:900px;
+    margin:22px auto;
+    padding:10px 26px 26px;
+    background:#fff;
+    border:4px solid var(--magenta);
+    border-radius:16px;
     box-shadow:0 6px 16px rgba(21,101,192,.2);
   }
-  figure { margin:18px 0 0; text-align:center; }
+
+  figure {
+    margin:18px 0 0;
+    text-align:center;
+  }
+
   figure img {
     width:auto;
     max-width:min(100%, 600px);
@@ -37,75 +128,425 @@
     border-radius:8px;
     box-shadow:0 3px 8px rgba(0,0,0,.3);
   }
-  h2 { color:var(--magenta); font-size:1.5rem; padding-bottom:6px; border-bottom:4px solid var(--saffron); }
-  p, li { font-size:1.02rem; line-height:1.65; }
-  p { text-align:justify; }
-  b { color:var(--magenta); }
-  ul { padding-left:20px; }
-  li { margin-bottom:8px; text-align:justify; }
 
-  .actions { text-align:center; margin-top:24px; }
+  h2 {
+    color:var(--magenta);
+    font-size:1.5rem;
+    line-height:1.5;
+    padding-bottom:6px;
+    border-bottom:4px solid var(--saffron);
+  }
+
+  p,
+  li {
+    font-size:1.02rem;
+    line-height:1.75;
+  }
+
+  p {
+    text-align:justify;
+  }
+
+  b {
+    color:var(--magenta);
+    font-weight:700;
+  }
+
+  ul {
+    padding-left:20px;
+  }
+
+  li {
+    margin-bottom:8px;
+    text-align:justify;
+  }
+
+  /* Close button */
+  .actions {
+    text-align:center;
+    margin-top:24px;
+  }
+
   .close-btn {
-    display:inline-block; padding:10px 24px; font-size:16px; font-weight:bold;
-    color:#fff; background:linear-gradient(135deg,var(--magenta),var(--saffron));
-    border:none; border-radius:30px; cursor:pointer; box-shadow:0 4px 8px rgba(0,0,0,.25);
+    display:inline-block;
+    min-height:44px;
+    padding:10px 24px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:bold;
+    color:#fff;
+    background:linear-gradient(
+      135deg,
+      var(--magenta),
+      var(--saffron)
+    );
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 4px 8px rgba(0,0,0,.25);
     transition:transform .2s;
   }
-  .close-btn:hover { transform:scale(1.07); }
-  .close-btn:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
 
-  footer {
-    background:linear-gradient(135deg,var(--blue),var(--green));
-    color:#fff; text-align:center; padding:14px; border-top:8px solid var(--yellow);
+  .close-btn:hover {
+    transform:scale(1.07);
   }
-  footer p { margin:0; text-align:center; }
+
+  .close-btn:focus-visible {
+    outline:3px solid var(--blue);
+    outline-offset:3px;
+  }
+
+  /* Footer */
+  footer {
+    background:linear-gradient(
+      135deg,
+      var(--blue),
+      var(--green)
+    );
+    color:#fff;
+    text-align:center;
+    padding:14px;
+    border-top:8px solid var(--yellow);
+  }
+
+  footer p {
+    margin:0;
+    text-align:center;
+  }
 
   @media (max-width:600px) {
-    header h1 { font-size:1.4rem; }
-    main { margin:14px 10px; padding:8px 16px 20px; }
+    header h1 {
+      font-size:1.4rem;
+    }
+
+    main {
+      margin:14px 10px;
+      padding:8px 16px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    .close-btn {
+      transition:none;
+    }
+
+    .close-btn:hover {
+      transform:none;
+    }
   }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>Mayur Yugal (मयूर युगल): "The Peacock Pair"</h1>
-  <p>Dr. Arti Jain</p>
+
+  <div class="language-switch"
+       role="group"
+       aria-label="भाषा चुनें / Choose language">
+
+    <button type="button"
+            class="language-btn"
+            data-language="hi"
+            aria-pressed="false"
+            lang="hi">
+      हिंदी
+    </button>
+
+    <button type="button"
+            class="language-btn"
+            data-language="en"
+            aria-pressed="true"
+            lang="en">
+      English
+    </button>
+
+  </div>
+
+  <h1 data-i18n="paintingTitle">
+    Mayur Yugal (मयूर युगल): "The Peacock Pair"
+  </h1>
+
+  <p data-i18n="author">Dr. Arti Jain</p>
+
 </header>
 
 <main>
+
   <figure>
-    <img src="../images/p1-mayur-yugal.jpeg" alt="Madhubani painting of two peacocks sharing one crowned head above a red-and-pink lotus">
+    <img src="../images/p1-mayur-yugal.jpeg"
+         alt="Madhubani painting of two peacocks sharing one crowned head above a red-and-pink lotus"
+         data-i18n-alt="paintingAlt">
   </figure>
 
-  <h2>About This Painting</h2>
-  <p><b>Two peacocks</b> face outward with wings spread and join at the center in a <b>single crowned head</b> above a red-and-pink lotus.
-     Their tail feathers fan out in bands of color, filled with fine lines and blue eye-shaped motifs,
-     and a yellow vine border and magenta margin frame the whole work.</p>
+  <h2 data-i18n="aboutHeading">About This Painting</h2>
 
-  <h2>Style and Technique</h2>
-  <p>Painted in the Madhubani tradition with double outlines, bold black lines, and flat color.
-     The bright fills reflect the <b>Bharni</b> style, and the fine hatching reflects the <b>Kachni</b> style.</p>
+  <p data-i18n="aboutText">
+    <b>Two peacocks</b> face outward with wings spread and join
+    at the center in a <b>single crowned head</b> above a
+    red-and-pink lotus. Their tail feathers fan out in bands
+    of color, filled with fine lines and blue eye-shaped motifs,
+    and a yellow vine border and magenta margin frame the
+    whole work.
+  </p>
 
-  <h2>Symbolism</h2>
+  <h2 data-i18n="styleHeading">Style and Technique</h2>
+
+  <p data-i18n="styleText">
+    Painted in the Madhubani tradition with double outlines,
+    bold black lines, and flat color. The bright fills reflect
+    the <b>Bharni</b> style, and the fine hatching reflects
+    the <b>Kachni</b> style.
+  </p>
+
+  <h2 data-i18n="symbolismHeading">Symbolism</h2>
+
   <ul>
-    <li><b>Peacock:</b> The peacock pair symbolizes love, beauty, and prosperity.</li>
-    <li><b>Lotus:</b> It is associated with purity and growth.</li>
-    <li><b>Shared Head:</b> This motif is the <b>artist's own design</b> (Dr. Arti Jain) rather than a traditional one,
-        and it expresses unity and one shared vision.</li>
+    <li data-i18n="peacockSymbolism">
+      <b>Peacock:</b> The peacock pair symbolizes love,
+      beauty, and prosperity.
+    </li>
+
+    <li data-i18n="lotusSymbolism">
+      <b>Lotus:</b> It is associated with purity and growth.
+    </li>
+
+    <li data-i18n="sharedHeadSymbolism">
+      <b>Shared Head:</b> This motif is the
+      <b>artist's own design</b> (Dr. Arti Jain) rather than
+      a traditional one, and it expresses unity and one
+      shared vision.
+    </li>
   </ul>
 
   <div class="actions">
-    <button type="button" class="close-btn"
-      onclick="if (window.opener) { window.close(); } else { window.location.href = '../index.html'; }">
+    <button type="button"
+            class="close-btn"
+            data-i18n="closeButton"
+            onclick="closePainting();">
       Close this window
     </button>
   </div>
+
 </main>
 
 <footer>
-  <p>&copy; 2027 Dr. Arti Jain, AjainCreations. All rights reserved.</p>
+  <p data-i18n="copyright">
+    © 2027 Dr. Arti Jain, AjainCreations. All rights reserved.
+  </p>
 </footer>
+
+<script>
+  const translations = {
+    hi: {
+      pageTitle:
+        "मयूर युगल | एजैन क्रिएशन्स",
+
+      description:
+        "मयूर युगल: डॉ. आरती जैन द्वारा हाथ से बनाया गया मधुबनी चित्र।",
+
+      ogTitle:
+        "मयूर युगल: मोरों की जोड़ी | एजैन क्रिएशन्स",
+
+      paintingTitle:
+        "मयूर युगल: “मोरों की जोड़ी”",
+
+      author:
+        "डॉ. आरती जैन",
+
+      paintingAlt:
+        "लाल और गुलाबी कमल के ऊपर एक मुकुटधारी सिर साझा करते दो मोरों का मधुबनी चित्र",
+
+      aboutHeading:
+        "इस चित्र के बारे में",
+
+      aboutText:
+        "<b>दो मोर</b> पंख फैलाए बाहर की ओर मुख किए हुए हैं और बीच में लाल व गुलाबी कमल के ऊपर <b>एक मुकुटधारी सिर</b> साझा करते हैं। उनकी पूँछ के पंख रंगीन पट्टियों में फैले हुए हैं, जिनमें बारीक रेखाएँ और नीली आँखों जैसे रूपांकन बने हैं। पीली बेल-बूटेदार किनारी और गहरा गुलाबी हाशिया पूरी रचना को घेरते हैं।",
+
+      styleHeading:
+        "शैली और तकनीक",
+
+      styleText:
+        "यह चित्र मधुबनी परंपरा में दोहरी रूपरेखाओं, सशक्त काली रेखाओं और सपाट रंगों से बनाया गया है। चटख रंगों का भराव <b>भरनी</b> शैली को दर्शाता है, जबकि बारीक रेखांकन <b>कचनी</b> शैली की झलक देता है।",
+
+      symbolismHeading:
+        "प्रतीकात्मक अर्थ",
+
+      peacockSymbolism:
+        "<b>मोर:</b> मोरों की जोड़ी प्रेम, सौंदर्य और समृद्धि का प्रतीक है।",
+
+      lotusSymbolism:
+        "<b>कमल:</b> यह पवित्रता और विकास से जुड़ा है।",
+
+      sharedHeadSymbolism:
+        "<b>साझा सिर:</b> यह रूपांकन पारंपरिक न होकर <b>कलाकार डॉ. आरती जैन की मौलिक रचना</b> है। यह एकता और साझा दृष्टिकोण को अभिव्यक्त करता है।",
+
+      closeButton:
+        "यह विंडो बंद करें",
+
+      copyright:
+        "© 2027 डॉ. आरती जैन, एजैन क्रिएशन्स। सर्वाधिकार सुरक्षित।"
+    },
+
+    en: {
+      pageTitle:
+        "Mayur Yugal | AjainCreations",
+
+      description:
+        "Mayur Yugal (The Peacock Pair), a hand-painted Madhubani artwork by Dr. Arti Jain.",
+
+      ogTitle:
+        "Mayur Yugal: The Peacock Pair | AjainCreations",
+
+      paintingTitle:
+        'Mayur Yugal (मयूर युगल): "The Peacock Pair"',
+
+      author:
+        "Dr. Arti Jain",
+
+      paintingAlt:
+        "Madhubani painting of two peacocks sharing one crowned head above a red-and-pink lotus",
+
+      aboutHeading:
+        "About This Painting",
+
+      aboutText:
+        "<b>Two peacocks</b> face outward with wings spread and join at the center in a <b>single crowned head</b> above a red-and-pink lotus. Their tail feathers fan out in bands of color, filled with fine lines and blue eye-shaped motifs, and a yellow vine border and magenta margin frame the whole work.",
+
+      styleHeading:
+        "Style and Technique",
+
+      styleText:
+        "Painted in the Madhubani tradition with double outlines, bold black lines, and flat color. The bright fills reflect the <b>Bharni</b> style, and the fine hatching reflects the <b>Kachni</b> style.",
+
+      symbolismHeading:
+        "Symbolism",
+
+      peacockSymbolism:
+        "<b>Peacock:</b> The peacock pair symbolizes love, beauty, and prosperity.",
+
+      lotusSymbolism:
+        "<b>Lotus:</b> It is associated with purity and growth.",
+
+      sharedHeadSymbolism:
+        "<b>Shared Head:</b> This motif is the <b>artist's own design</b> (Dr. Arti Jain) rather than a traditional one, and it expresses unity and one shared vision.",
+
+      closeButton:
+        "Close this window",
+
+      copyright:
+        "© 2027 Dr. Arti Jain, AjainCreations. All rights reserved."
+    }
+  };
+
+  const storageKey = "ajainArtGalleryLanguage";
+
+  const htmlTranslationKeys = new Set([
+    "aboutText",
+    "styleText",
+    "peacockSymbolism",
+    "lotusSymbolism",
+    "sharedHeadSymbolism"
+  ]);
+
+  function setLanguage(language) {
+    if (!Object.prototype.hasOwnProperty.call(
+      translations,
+      language
+    )) {
+      language = "en";
+    }
+
+    const text = translations[language];
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(
+      function (element) {
+        const key = element.dataset.i18n;
+
+        if (!Object.prototype.hasOwnProperty.call(text, key)) {
+          return;
+        }
+
+        if (htmlTranslationKeys.has(key)) {
+          // Only fixed, trusted translations contain HTML.
+          element.innerHTML = text[key];
+        } else {
+          element.textContent = text[key];
+        }
+      }
+    );
+
+    document.querySelectorAll("[data-i18n-alt]").forEach(
+      function (image) {
+        const key = image.dataset.i18nAlt;
+
+        if (Object.prototype.hasOwnProperty.call(text, key)) {
+          image.setAttribute("alt", text[key]);
+        }
+      }
+    );
+
+    document.title = text.pageTitle;
+
+    document.querySelector('meta[name="description"]')
+      .setAttribute("content", text.description);
+
+    document.querySelector('meta[property="og:title"]')
+      .setAttribute("content", text.ogTitle);
+
+    document.querySelector('meta[property="og:description"]')
+      .setAttribute("content", text.description);
+
+    document.querySelectorAll("[data-language]").forEach(
+      function (button) {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.language === language)
+        );
+      }
+    );
+
+    try {
+      localStorage.setItem(storageKey, language);
+    } catch (error) {
+      // Language switching works without browser storage.
+    }
+  }
+
+  function closePainting() {
+    // Attempt to close a script-opened painting window.
+    window.close();
+
+    // Return to the gallery if the window remains open.
+    window.setTimeout(function () {
+      window.location.href = "../index.html";
+    }, 200);
+  }
+
+  document.querySelectorAll("[data-language]").forEach(
+    function (button) {
+      button.addEventListener("click", function () {
+        setLanguage(button.dataset.language);
+      });
+    }
+  );
+
+  let initialLanguage = "en";
+
+  try {
+    const savedLanguage = localStorage.getItem(storageKey);
+
+    if (savedLanguage === "hi" || savedLanguage === "en") {
+      initialLanguage = savedLanguage;
+    }
+  } catch (error) {
+    // Default to English.
+  }
+
+  setLanguage(initialLanguage);
+</script>
 
 </body>
 </html>
