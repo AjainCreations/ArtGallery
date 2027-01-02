@@ -1,256 +1,977 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1200" />
+
 <title>Ajain Creations - Madhubani Art Gallery</title>
-<meta name="description" content="Hand-painted Madhubani art by Dr. Arti Jain.">
-<meta property="og:title" content="AjainCreations - Madhubani Art Gallery">
-<meta property="og:description" content="Hand-painted Madhubani art by Dr. Arti Jain.">
-<meta property="og:image" content="https://ajaincreations.github.io/ArtGallery/images/p1-mayur-yugal.jpeg">
+
+<meta name="description"
+      content="Hand-painted Madhubani art by Dr. Arti Jain.">
+
+<meta property="og:title"
+      content="AjainCreations - Madhubani Art Gallery">
+
+<meta property="og:description"
+      content="Hand-painted Madhubani art by Dr. Arti Jain.">
+
+<meta property="og:image"
+      content="https://ajaincreations.github.io/ArtGallery/images/p1-mayur-yugal.jpeg">
+
 <style>
   :root {
-    --magenta:#8e1b6b; --yellow:#f4c430; --saffron:#f39c12;
-    --green:#2e9b4f; --blue:#1565c0; --cream:#fff8e7; --ink:#3b1f3b;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  h2[id], h3[id], section[id] { scroll-margin-top:16px; }
-  body {
-    margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
-    background:var(--cream); color:var(--ink);
+    --magenta:#8e1b6b;
+    --yellow:#f4c430;
+    --saffron:#f39c12;
+    --green:#2e9b4f;
+    --blue:#1565c0;
+    --cream:#fff8e7;
+    --ink:#3b1f3b;
   }
 
+  *,
+  *::before,
+  *::after {
+    box-sizing:border-box;
+  }
+
+  html {
+    scroll-behavior:smooth;
+  }
+
+  h2[id],
+  h3[id],
+  section[id] {
+    scroll-margin-top:16px;
+  }
+
+  body {
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+
+  /* Header */
   header {
-    background:linear-gradient(135deg,var(--magenta),#c2185b 55%,var(--saffron));
-    color:#fff; text-align:center; padding:28px 15px 22px;
+    background:linear-gradient(
+      135deg,
+      var(--magenta),
+      #c2185b 55%,
+      var(--saffron)
+    );
+    color:#fff;
+    text-align:center;
+    padding:18px 15px 22px;
     border-bottom:10px solid var(--yellow);
   }
-  header h1 { margin:0; font-size:2.4rem; letter-spacing:1px; text-shadow:2px 2px 4px rgba(0,0,0,.35); }
-  header h2 { margin:6px 0; font-weight:400; color:var(--yellow); border:none; font-size:1.5rem; }
-  header h3 { margin:4px 0 10px; font-weight:600; }
-  header p { margin:0 auto; font-style:italic; line-height:1.5; white-space:nowrap;
-    font-size:clamp(0.65rem, 1.6vw, 1.05rem); }
 
-  #container { display:flex; flex-wrap:wrap; gap:22px; padding:22px; max-width:1300px; margin:auto; }
+  /* Language buttons */
+  .language-switch {
+    display:flex;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:8px;
+    max-width:1256px;
+    margin:0 auto 18px;
+  }
+
+  .language-btn {
+    min-height:44px;
+    padding:8px 18px;
+    border:2px solid var(--yellow);
+    border-radius:24px;
+    background:transparent;
+    color:#fff;
+    font-family:inherit;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .language-btn:hover,
+  .language-btn[aria-pressed="true"] {
+    background:var(--yellow);
+    color:var(--ink);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  summary:focus-visible {
+    outline:3px solid var(--blue);
+    outline-offset:4px;
+  }
+
+  .language-btn:focus-visible {
+    outline-color:#fff;
+  }
+
+  header h1 {
+    margin:0;
+    font-size:2.4rem;
+    line-height:1.4;
+    letter-spacing:1px;
+    text-shadow:2px 2px 4px rgba(0,0,0,.35);
+  }
+
+  header h2 {
+    margin:6px 0;
+    padding:0;
+    font-weight:400;
+    color:var(--yellow);
+    border:none;
+    font-size:1.5rem;
+  }
+
+  header h3 {
+    margin:4px 0 10px;
+    font-weight:600;
+    color:#fff;
+  }
+
+  header p {
+    max-width:1150px;
+    margin:0 auto;
+    font-style:italic;
+    line-height:1.75;
+    font-size:1.05rem;
+  }
+
+  /* Page layout */
+  #container {
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    padding:22px;
+    width:100%;
+    max-width:1300px;
+    margin:auto;
+  }
+
+  #leftPane,
+  #rightPane {
+    min-width:0;
+  }
 
   #leftPane {
-    flex:1 1 280px; max-width:340px; display:flex; flex-direction:column;
-    background:#fff; border:4px solid var(--yellow); border-radius:16px;
-    padding:20px; box-shadow:0 6px 16px rgba(142,27,107,.25);
+    flex:1 1 280px;
+    max-width:340px;
+    display:flex;
+    flex-direction:column;
+    background:#fff;
+    border:4px solid var(--yellow);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 6px 16px rgba(142,27,107,.25);
   }
-  #leftPane h2 { margin-top:0; }
-  #leftPane ul { list-style:none; padding:0; margin:0; }
-  #leftPane li { margin:8px 0; }
 
-  /* Top-level items */
+  #leftPane h2 {
+    margin-top:0;
+  }
+
+  #leftPane ul {
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+
+  #leftPane li {
+    margin:8px 0;
+  }
+
+  /* Main navigation */
   #leftPane > ul > li > a {
-    display:block; padding:10px 14px; border-radius:10px; font-weight:600;
-    color:#fff; background:var(--blue); transition:transform .2s, background .2s;
-  }
-  #leftPane > ul > li:nth-child(2) > a { background:var(--green); }
-  #leftPane > ul > li:nth-child(3) > a { background:var(--saffron); }
-  #leftPane > ul > li > a:hover {
-    transform:translateX(6px); text-decoration:none; background:var(--magenta);
+    display:block;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:600;
+    color:#fff;
+    background:var(--blue);
+    transition:transform .2s, background .2s;
   }
 
-  /* Sub-list under Madhubani Paintings */
+  #leftPane > ul > li:nth-child(2) > a {
+    background:var(--green);
+  }
+
+  #leftPane > ul > li:nth-child(3) > a {
+    background:var(--saffron);
+  }
+
+  #leftPane > ul > li > a:hover {
+    transform:translateX(6px);
+    text-decoration:none;
+    background:var(--magenta);
+    color:#fff;
+  }
+
+  /* Painting categories */
   #leftPane .sub-list {
     margin:8px 0 4px 18px;
     padding-left:14px;
     border-left:3px solid var(--green);
   }
-  #leftPane .sub-list li { margin:4px 0; position:relative; }
-  #leftPane .sub-list li::before {
-    content:""; position:absolute; left:-14px; top:50%;
-    width:10px; border-top:3px solid var(--green);
+
+  #leftPane .sub-list li {
+    margin:4px 0;
+    position:relative;
   }
+
+  #leftPane .sub-list li::before {
+    content:"";
+    position:absolute;
+    left:-14px;
+    top:50%;
+    width:10px;
+    border-top:3px solid var(--green);
+  }
+
   #leftPane .sub-list li a {
-    display:block; padding:6px 12px; border-radius:8px;
-    font-size:.92rem; font-weight:500;
-    color:var(--ink); background:#e8f5ec;
+    display:block;
+    padding:6px 12px;
+    border-radius:8px;
+    font-size:.92rem;
+    font-weight:500;
+    color:var(--ink);
+    background:#e8f5ec;
     border:1px solid var(--green);
     transition:transform .2s, background .2s, color .2s;
   }
+
   #leftPane .sub-list li a:hover {
-    transform:translateX(4px); text-decoration:none;
-    background:var(--green); color:#fff;
+    transform:translateX(4px);
+    text-decoration:none;
+    background:var(--green);
+    color:#fff;
   }
 
-  .left-photo { margin-top:auto; align-self:center; text-align:center; padding-top:25px; }
+  /* Artist photo */
+  .left-photo {
+    margin-top:auto;
+    align-self:center;
+    text-align:center;
+    padding-top:25px;
+  }
+
   .left-photo img {
-    width:160px; height:160px; object-fit:cover; border-radius:50%;
-    border:5px solid var(--magenta); box-shadow:0 0 0 5px var(--yellow), 0 4px 10px rgba(0,0,0,.3);
+    width:160px;
+    height:160px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid var(--magenta);
+    box-shadow:
+      0 0 0 5px var(--yellow),
+      0 4px 10px rgba(0,0,0,.3);
   }
-  .left-photo p { margin:12px 0 0; font-weight:700; color:var(--magenta); }
 
+  .left-photo p {
+    margin:12px 0 0;
+    font-weight:700;
+    color:var(--magenta);
+  }
+
+  /* Main panel */
   #rightPane {
-    flex:3 1 600px; background:#fff; border:4px solid var(--magenta);
-    border-radius:16px; padding:10px 26px 26px;
+    flex:3 1 600px;
+    background:#fff;
+    border:4px solid var(--magenta);
+    border-radius:16px;
+    padding:10px 26px 26px;
     box-shadow:0 6px 16px rgba(21,101,192,.2);
   }
 
   h2 {
-    color:var(--magenta); font-size:1.7rem; padding-bottom:6px;
+    color:var(--magenta);
+    font-size:1.7rem;
+    line-height:1.5;
+    padding-bottom:6px;
     border-bottom:4px solid var(--saffron);
   }
-  h3 { color:var(--blue); }
-  p, li { font-size:1.02rem; line-height:1.65; }
-  b { color:var(--magenta); }
 
-  a { color:var(--blue); text-decoration:none; }
-  a:hover { text-decoration:underline; color:#c0392b; }
-
-  details {
-    background:linear-gradient(90deg,#fff8e7,#ffe9f3); border:3px solid var(--yellow);
-    border-radius:14px; padding:14px 16px; margin:14px 0; box-shadow:0 3px 8px rgba(0,0,0,.12);
+  h3 {
+    color:var(--blue);
+    line-height:1.5;
   }
-  details[open] { border-color:var(--green); }
-  summary { cursor:pointer; }
 
+  p,
+  li {
+    font-size:1.02rem;
+    line-height:1.75;
+  }
+
+  .intro-text,
+  .painting-overview {
+    text-align:justify;
+  }
+
+  b {
+    color:var(--magenta);
+    font-weight:700;
+  }
+
+  a {
+    color:var(--blue);
+    text-decoration:none;
+    overflow-wrap:anywhere;
+  }
+
+  a:hover {
+    text-decoration:underline;
+    color:#c0392b;
+  }
+
+  /* Overview boxes */
+  details {
+    background:linear-gradient(90deg,#fff8e7,#ffe9f3);
+    border:3px solid var(--yellow);
+    border-radius:14px;
+    padding:14px 16px;
+    margin:14px 0;
+    box-shadow:0 3px 8px rgba(0,0,0,.12);
+  }
+
+  details[open] {
+    border-color:var(--green);
+  }
+
+  summary {
+    cursor:pointer;
+    line-height:1.6;
+  }
+
+  /* Painting links */
   .painting-row {
-    display:flex; align-items:center; justify-content:space-between;
-    gap:20px; width:calc(100% - 30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    width:calc(100% - 30px);
     margin-top:45px;
   }
-  .painting-row:first-of-type { margin-top:10px; }
+
+  .painting-row:first-of-type {
+    margin-top:10px;
+  }
 
   .painting-row .title {
-    flex:1; font-weight:700; font-size:1.1rem; color:var(--magenta);
+    flex:1;
+    min-width:0;
+    font-weight:700;
+    font-size:1.1rem;
+    line-height:1.7;
+    color:var(--magenta);
     text-decoration:underline;
   }
 
-  /* Animated click-hand before the painting title */
   .painting-row .title::before {
-    content:"👉";
+    content:"\1F449";
     display:inline-block;
     margin-right:10px;
     font-size:1.4rem;
     animation:pointTap 1s ease-in-out infinite;
   }
+
   @keyframes pointTap {
-    0%, 100% { transform:translateX(0); }
-    50%      { transform:translateX(8px) scale(1.15); }
+    0%, 100% {
+      transform:translateX(0);
+    }
+
+    50% {
+      transform:translateX(8px) scale(1.15);
+    }
   }
-  .painting-row:hover .title::before { animation-duration:.4s; }
-  @media (prefers-reduced-motion: reduce) {
-    .painting-row .title::before { animation:none; }
+
+  .painting-row:hover .title::before {
+    animation-duration:.4s;
   }
 
   .painting-row img {
-    width:200px;            /* same width; height follows each image's own shape */
-    height:auto;            /* original proportions, no trimming, no stretching */
+    flex:0 0 auto;
+    width:200px;
+    height:auto;
     max-width:100%;
-    border:5px solid var(--yellow); border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,.3);
+    border:5px solid var(--yellow);
+    border-radius:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,.3);
     transition:transform .3s;
   }
-  .painting-row img:hover { transform:scale(1.06) rotate(-1deg); }
 
+  .painting-row img:hover {
+    transform:scale(1.06) rotate(-1deg);
+  }
+
+  /* Footer */
   footer {
     background:linear-gradient(135deg,var(--blue),var(--green));
-    color:#fff; text-align:center; padding:16px; border-top:10px solid var(--yellow);
+    color:#fff;
+    text-align:center;
+    padding:16px;
+    border-top:10px solid var(--yellow);
   }
-  footer p { margin:0; }
-  footer a { color:var(--yellow); }
 
+  footer p {
+    margin:0;
+  }
+
+  footer a {
+    color:var(--yellow);
+  }
+
+  footer a:hover {
+    color:#fff;
+  }
+
+  @media (prefers-reduced-motion:reduce) {
+    html {
+      scroll-behavior:auto;
+    }
+
+    .painting-row .title::before {
+      animation:none;
+    }
+
+    .painting-row img,
+    #leftPane a {
+      transition:none;
+    }
+
+    .painting-row img:hover,
+    #leftPane a:hover {
+      transform:none;
+    }
+  }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>AjainCreations</h1>
-  <h2>Madhubani Art Gallery</h2>
-  <h3>Dr. Arti Jain</h3>
-  <p>The gallery of hand-painted Madhubani art, where every line, color, and motif tells a story of tradition, nature, and joy.</p>
+
+  <div class="language-switch"
+       role="group"
+       aria-label="भाषा चुनें / Choose language">
+
+    <button type="button"
+            class="language-btn"
+            data-language="hi"
+            aria-pressed="false"
+            lang="hi">
+      हिंदी
+    </button>
+
+    <button type="button"
+            class="language-btn"
+            data-language="en"
+            aria-pressed="true"
+            lang="en">
+      English
+    </button>
+
+  </div>
+
+  <h1 data-i18n="brand">AjainCreations</h1>
+  <h2 data-i18n="gallery">Madhubani Art Gallery</h2>
+  <h3 data-i18n="author">Dr. Arti Jain</h3>
+
+  <p data-i18n="tagline">
+    The gallery of hand-painted Madhubani art, where every line,
+    color, and motif tells a story of tradition, nature, and joy.
+  </p>
+
 </header>
 
 <div id="container">
+
   <nav id="leftPane" aria-label="Table of contents">
-    <h2>Contents</h2>
+
+    <h2 data-i18n="contents">Contents</h2>
+
     <ul>
-      <li><a href="#about">About the Art Gallery</a></li>
       <li>
-        <a href="#paintings">Madhubani Paintings</a>
+        <a href="#about" data-i18n="aboutNav">
+          About the Art Gallery
+        </a>
+      </li>
+
+      <li>
+        <a href="#paintings" data-i18n="paintings">
+          Madhubani Paintings
+        </a>
+
         <ul class="sub-list">
-          <li><a href="#twin">Twin Paintings</a></li>
-          <li><a href="#triplet">Triplet Paintings</a></li>
+          <li>
+            <a href="#twin" data-i18n="twin">
+              Twin Paintings
+            </a>
+          </li>
+
+          <li>
+            <a href="#triplet" data-i18n="triplet">
+              Triplet Paintings
+            </a>
+          </li>
         </ul>
       </li>
-      <li><a href="#contact">Contact Information</a></li>
+
+      <li>
+        <a href="#contact" data-i18n="contact">
+          Contact Information
+        </a>
+      </li>
     </ul>
+
     <div class="left-photo">
-      <img src="images/arj_photo.jpg" alt="Dr. Arti Jain">
-      <p>Dr. Arti Jain</p>
+      <img src="images/arj_photo.jpg"
+           alt="Dr. Arti Jain"
+           data-i18n-alt="author">
+
+      <p data-i18n="author">Dr. Arti Jain</p>
     </div>
+
   </nav>
 
   <main id="rightPane">
+
     <section id="about">
-      <h2>About the Art Gallery (Where Every Line Tells a Story)</h2>
-      <p style="text-align: justify;">
-          Welcome to <b>AjainCreations-ArtGallery</b>, an online gallery of hand-painted <b>Madhubani art</b> by <b>Dr. Arti Jain</b>.
-          Each painting brings the folk art of Mithila to life in a personal, contemporary voice, with bold outlines,
-          fine hatching, perfect symmetry, and vivid color.</p>
-      <p style="text-align: justify;"><b>Madhubani art</b>, also called <b>Mithila painting</b>, is a tradition of bold lines, intricate patterns and joyful color.
-          Its motifs of peacocks, fish, lotus flowers, the sun, the tree of life, and many more carry themes of prosperity,
-          family, diversity, and well-being.</p>
-      <p style="text-align: justify;">Behind every brushstroke is <b>Dr. Jain</b>'s blend of academic discipline and creative curiosity.
-          Her work reflects mindfulness, cultural heritage, and the joy of making something by hand.
-          Each artwork comes with a title and a short note on its theme, so you can enjoy both the meaning and the visuals.</p>
+
+      <h2 data-i18n="aboutHeading">
+        About the Art Gallery (Where Every Line Tells a Story)
+      </h2>
+
+      <p class="intro-text" data-i18n="intro1">
+        Welcome to <b>AjainCreations-ArtGallery</b>, an online gallery
+        of hand-painted <b>Madhubani art</b> by <b>Dr. Arti Jain</b>.
+        Each painting brings the folk art of Mithila to life in a
+        personal, contemporary voice, with bold outlines, fine
+        hatching, perfect symmetry, and vivid color.
+      </p>
+
+      <p class="intro-text" data-i18n="intro2">
+        <b>Madhubani art</b>, also called <b>Mithila painting</b>,
+        is a tradition of bold lines, intricate patterns and joyful
+        color. Its motifs of peacocks, fish, lotus flowers, the sun,
+        the tree of life, and many more carry themes of prosperity,
+        family, diversity, and well-being.
+      </p>
+
+      <p class="intro-text" data-i18n="intro3">
+        Behind every brushstroke is <b>Dr. Jain</b>'s blend of
+        academic discipline and creative curiosity. Her work
+        reflects mindfulness, cultural heritage, and the joy of
+        making something by hand. Each artwork comes with a title
+        and a short note on its theme, so you can enjoy both the
+        meaning and the visuals.
+      </p>
+
     </section>
 
     <section id="paintings">
-      <h2>Madhubani Paintings</h2>
-      <h3 id="twin">Twin Paintings</h3>
 
-      <a class="painting-row" href="paintings/p1-mayur-yugal.html"
-         onclick="window.open(this.href,'p1-mayur-yugal','width=900,height=700,scrollbars=yes'); return false;">
-        <img src="images/p1-mayur-yugal.jpeg" alt="Madhubani painting of two peacocks sharing one crowned head above a lotus">
-        <span class="title">Mayur Yugal (मयूर युगल): "The Peacock Pair"</span>
+      <h2 data-i18n="paintings">Madhubani Paintings</h2>
+      <h3 id="twin" data-i18n="twin">Twin Paintings</h3>
+
+      <a class="painting-row"
+         href="paintings/p1-mayur-yugal.html"
+         target="_blank"
+         rel="noopener"
+         onclick="return openPainting(event, this, 'p1-mayur-yugal');">
+
+        <img src="images/p1-mayur-yugal.jpeg"
+             alt="Madhubani painting of two peacocks sharing one crowned head above a lotus"
+             data-i18n-alt="mayurAlt">
+
+        <span class="title" data-i18n="mayurTitle">
+          Mayur Yugal (मयूर युगल): "The Peacock Pair"
+        </span>
+
       </a>
+
       <details>
-        <summary><b>Overview</b></summary>
-        <p style="text-align: justify;">This is a hand-painted Madhubani (Mithila) work in which <b>two peacocks mirror each other</b> and share
+        <summary>
+          <b data-i18n="overviewHeading">Overview</b>
+        </summary>
+
+        <p class="painting-overview" data-i18n="mayurOverview">
+          This is a hand-painted Madhubani (Mithila) work in which
+          <b>two peacocks mirror each other</b> and share
           <b>one crowned head</b> above a <b>blooming lotus</b>.
-          The design is symmetrical and fills the whole surface, as the style does.
-          Bold double outlines, fine hatching, and vivid flat colors frame a message of <b>unity, harmony,
-          and prosperity</b>.</p>
+          The design is symmetrical and fills the whole surface,
+          as the style does. Bold double outlines, fine hatching,
+          and vivid flat colors frame a message of
+          <b>unity, harmony, and prosperity</b>.
+        </p>
       </details>
 
-      <a class="painting-row" href="paintings/p2-matsya-yugal.html"
-         onclick="window.open(this.href,'p2-matsya-yugal','width=900,height=700,scrollbars=yes'); return false;">
-        <img src="images/p2-matsya-yugal.jpg" alt="Madhubani painting of two fish swimming in a circle">
-        <span class="title">Matsya Yugal (मत्स्य युगल): "The Fish Pair"</span>
+      <a class="painting-row"
+         href="paintings/p2-matsya-yugal.html"
+         target="_blank"
+         rel="noopener"
+         onclick="return openPainting(event, this, 'p2-matsya-yugal');">
+
+        <img src="images/p2-matsya-yugal.jpg"
+             alt="Madhubani painting of two fish swimming in a circle"
+             data-i18n-alt="matsyaAlt">
+
+        <span class="title" data-i18n="matsyaTitle">
+          Matsya Yugal (मत्स्य युगल): "The Fish Pair"
+        </span>
+
       </a>
+
       <details>
-        <summary><b>Overview</b></summary>
-        <p style="text-align: justify;">This is a hand-painted Madhubani (Mithila) work in which <b>two fish swim</b>
-          head to tail, <b>within a ring</b> of dotted and scalloped patterns.
-          Bold double outlines, fine hatching, and vivid colors in red, blue, green, and orange fill the entire surface.
-          The design carries a message of <b>harmony, continuity, and prosperity</b>.</p>
+        <summary>
+          <b data-i18n="overviewHeading">Overview</b>
+        </summary>
+
+        <p class="painting-overview" data-i18n="matsyaOverview">
+          This is a hand-painted Madhubani (Mithila) work in which
+          <b>two fish swim</b> head to tail, <b>within a ring</b>
+          of dotted and scalloped patterns. Bold double outlines,
+          fine hatching, and vivid colors in red, blue, green,
+          and orange fill the entire surface. The design carries
+          a message of <b>harmony, continuity, and prosperity</b>.
+        </p>
       </details>
 
-       <h3 id="triplet">Triplet Paintings</h3>
+      <h3 id="triplet" data-i18n="triplet">Triplet Paintings</h3>
+
     </section>
 
     <section id="contact">
-      <h2>Contact Information</h2>
-      <p style="text-align: justify;"><b>Browse</b> the collection, <b>share</b> your favorites, and <b>write</b> to us at
-        <a href="mailto:ajain.creations@gmail.com"><u>ajain.creations@gmail.com</u></a></p>
-      <p>New paintings are added regularly, so <b>visit again</b> soon.</p>
-      <p>Explore the Writing Hub:
-        <a href="https://ajaincreations.github.io/WritingHub/" target="_blank" rel="noopener">
-          <u>https://ajaincreations.github.io/WritingHub</u></a></p>
+
+      <h2 data-i18n="contact">Contact Information</h2>
+
+      <p>
+        <span data-i18n="contactText">
+          <b>Browse</b> the collection, <b>share</b> your favorites,
+          and <b>write</b> to us at
+        </span>
+
+        <a href="mailto:ajain.creations@gmail.com">
+          <u>ajain.creations@gmail.com</u>
+        </a>
+      </p>
+
+      <p data-i18n="visitAgain">
+        New paintings are added regularly, so <b>visit again</b> soon.
+      </p>
+
+      <p>
+        <span data-i18n="writingHubText">Explore the Writing Hub:</span>
+
+        <a href="https://ajaincreations.github.io/WritingHub/"
+           target="_blank"
+           rel="noopener">
+          <u>https://ajaincreations.github.io/WritingHub</u>
+        </a>
+      </p>
+
     </section>
+
   </main>
+
 </div>
 
 <footer>
-  <p>&copy; 2027 Dr. Arti Jain, AjainCreations. All rights reserved.</p>
-   <p>All paintings, photographs, and text on this website are original works protected by copyright.</p>
-    <p>No part of this site may be copied, reproduced, distributed, or used without prior written permission.</p>
-  <p>For permissions and enquiries, contact <a href="mailto:ajain.creations@gmail.com"><u>ajain.creations@gmail.com</u></a></p>
+
+  <p data-i18n="copyright">
+    © 2027 Dr. Arti Jain, AjainCreations. All rights reserved.
+  </p>
+
+  <p data-i18n="rights">
+    All paintings, photographs, and text on this website are
+    original works protected by copyright.
+  </p>
+
+  <p data-i18n="restriction">
+    No part of this site may be copied, reproduced, distributed,
+    or used without prior written permission.
+  </p>
+
+  <p>
+    <span data-i18n="permissions">
+      For permissions and enquiries, contact
+    </span>
+
+    <a href="mailto:ajain.creations@gmail.com">
+      <u>ajain.creations@gmail.com</u>
+    </a>
+  </p>
+
 </footer>
+
+<script>
+  const translations = {
+    hi: {
+      pageTitle: "एजैन क्रिएशन्स - मधुबनी कला दीर्घा",
+
+      description:
+        "डॉ. आरती जैन द्वारा हाथ से बनाए गए मधुबनी चित्रों का संग्रह।",
+
+      brand: "एजैन क्रिएशन्स",
+      gallery: "मधुबनी कला दीर्घा",
+      author: "डॉ. आरती जैन",
+
+      tagline:
+        "हाथ से रची गई मधुबनी कला की दीर्घा, जहाँ हर रेखा, रंग और आकृति परंपरा, प्रकृति और आनंद की कहानी कहती है।",
+
+      contents: "विषय-सूची",
+      contentsLabel: "विषय-सूची",
+
+      aboutNav: "कला दीर्घा के बारे में",
+
+      aboutHeading:
+        "कला दीर्घा के बारे में (जहाँ हर रेखा एक कहानी कहती है)",
+
+      paintings: "मधुबनी चित्र",
+      twin: "युगल चित्र",
+      triplet: "त्रिक चित्र",
+      contact: "संपर्क जानकारी",
+
+      intro1:
+        "<b>एजैन क्रिएशन्स-कला दीर्घा</b> में आपका स्वागत है। यह <b>डॉ. आरती जैन</b> द्वारा हाथ से बनाए गए <b>मधुबनी चित्रों</b> की ऑनलाइन दीर्घा है। हर चित्र सशक्त रूपरेखाओं, बारीक रेखांकन, सटीक सममिति और जीवंत रंगों के माध्यम से मिथिला की लोककला को एक निजी और समकालीन अभिव्यक्ति में जीवंत करता है।",
+
+      intro2:
+        "<b>मधुबनी कला</b>, जिसे <b>मिथिला चित्रकला</b> भी कहा जाता है, सशक्त रेखाओं, जटिल अलंकरणों और उल्लासपूर्ण रंगों की परंपरा है। इसमें मोर, मछलियाँ, कमल, सूर्य, जीवन-वृक्ष और अनेक अन्य आकृतियाँ समृद्धि, परिवार, विविधता और मंगल के भावों को अभिव्यक्त करती हैं।",
+
+      intro3:
+        "हर तूलिका-स्पर्श के पीछे <b>डॉ. जैन</b> के अकादमिक अनुशासन और सृजनात्मक जिज्ञासा का मेल है। उनकी कला सजगता, सांस्कृतिक विरासत और अपने हाथों से कुछ रचने के आनंद को दर्शाती है। हर कलाकृति के साथ उसका शीर्षक और विषय पर एक संक्षिप्त टिप्पणी दी गई है, ताकि आप उसके भाव और दृश्य-सौंदर्य, दोनों का आनंद ले सकें।",
+
+      mayurTitle:
+        "मयूर युगल: “मोरों की जोड़ी”",
+
+      mayurAlt:
+        "कमल के ऊपर एक मुकुटधारी सिर साझा करते दो मोरों का मधुबनी चित्र",
+
+      mayurOverview:
+        "हाथ से बनाए गए इस मधुबनी (मिथिला) चित्र में <b>दो मोर एक-दूसरे का प्रतिबिंब बनते हैं</b> और <b>खिले हुए कमल</b> के ऊपर <b>एक मुकुटधारी सिर</b> साझा करते हैं। इसकी संरचना सममित है और इस शैली के अनुरूप पूरे चित्र-फलक को भरती है। सशक्त दोहरी रूपरेखाएँ, बारीक रेखांकन और चमकीले सपाट रंग <b>एकता, सामंजस्य और समृद्धि</b> का संदेश देते हैं।",
+
+      matsyaTitle:
+        "मत्स्य युगल: “मछलियों की जोड़ी”",
+
+      matsyaAlt:
+        "वृत्त में तैरती दो मछलियों का मधुबनी चित्र",
+
+      matsyaOverview:
+        "हाथ से बनाए गए इस मधुबनी (मिथिला) चित्र में बिंदुओं और अर्धवृत्ताकार अलंकरणों से बने <b>एक घेरे के भीतर</b> <b>दो मछलियाँ</b> इस तरह तैरती हैं कि एक का सिर दूसरी की पूँछ की ओर है। सशक्त दोहरी रूपरेखाएँ, बारीक रेखांकन और लाल, नीले, हरे तथा नारंगी जैसे जीवंत रंग पूरे चित्र-फलक को भरते हैं। यह रचना <b>सामंजस्य, निरंतरता और समृद्धि</b> का संदेश देती है।",
+
+      overviewHeading: "चित्र की झलक",
+
+      contactText:
+        "संग्रह <b>देखें</b>, अपनी पसंदीदा कलाकृतियाँ <b>साझा करें</b> और हमें <b>लिखें</b>:",
+
+      visitAgain:
+        "नए चित्र नियमित रूप से जोड़े जाते हैं। जल्द <b>फिर पधारें</b>।",
+
+      writingHubText: "रचना संसार भी देखें:",
+
+      copyright:
+        "© 2027 डॉ. आरती जैन, एजैन क्रिएशन्स। सर्वाधिकार सुरक्षित।",
+
+      rights:
+        "इस वेबसाइट के सभी चित्र, तस्वीरें और पाठ मौलिक रचनाएँ हैं तथा कॉपीराइट द्वारा संरक्षित हैं।",
+
+      restriction:
+        "पूर्व लिखित अनुमति के बिना इस वेबसाइट के किसी भी भाग की नकल, पुनरुत्पादन, वितरण या उपयोग नहीं किया जा सकता।",
+
+      permissions:
+        "अनुमति और पूछताछ के लिए संपर्क करें:"
+    },
+
+    en: {
+      pageTitle: "Ajain Creations - Madhubani Art Gallery",
+
+      description:
+        "Hand-painted Madhubani art by Dr. Arti Jain.",
+
+      brand: "AjainCreations",
+      gallery: "Madhubani Art Gallery",
+      author: "Dr. Arti Jain",
+
+      tagline:
+        "The gallery of hand-painted Madhubani art, where every line, color, and motif tells a story of tradition, nature, and joy.",
+
+      contents: "Contents",
+      contentsLabel: "Table of contents",
+
+      aboutNav: "About the Art Gallery",
+
+      aboutHeading:
+        "About the Art Gallery (Where Every Line Tells a Story)",
+
+      paintings: "Madhubani Paintings",
+      twin: "Twin Paintings",
+      triplet: "Triplet Paintings",
+      contact: "Contact Information",
+
+      intro1:
+        "Welcome to <b>AjainCreations-ArtGallery</b>, an online gallery of hand-painted <b>Madhubani art</b> by <b>Dr. Arti Jain</b>. Each painting brings the folk art of Mithila to life in a personal, contemporary voice, with bold outlines, fine hatching, perfect symmetry, and vivid color.",
+
+      intro2:
+        "<b>Madhubani art</b>, also called <b>Mithila painting</b>, is a tradition of bold lines, intricate patterns and joyful color. Its motifs of peacocks, fish, lotus flowers, the sun, the tree of life, and many more carry themes of prosperity, family, diversity, and well-being.",
+
+      intro3:
+        "Behind every brushstroke is <b>Dr. Jain</b>'s blend of academic discipline and creative curiosity. Her work reflects mindfulness, cultural heritage, and the joy of making something by hand. Each artwork comes with a title and a short note on its theme, so you can enjoy both the meaning and the visuals.",
+
+      mayurTitle:
+        'Mayur Yugal (मयूर युगल): "The Peacock Pair"',
+
+      mayurAlt:
+        "Madhubani painting of two peacocks sharing one crowned head above a lotus",
+
+      mayurOverview:
+        "This is a hand-painted Madhubani (Mithila) work in which <b>two peacocks mirror each other</b> and share <b>one crowned head</b> above a <b>blooming lotus</b>. The design is symmetrical and fills the whole surface, as the style does. Bold double outlines, fine hatching, and vivid flat colors frame a message of <b>unity, harmony, and prosperity</b>.",
+
+      matsyaTitle:
+        'Matsya Yugal (मत्स्य युगल): "The Fish Pair"',
+
+      matsyaAlt:
+        "Madhubani painting of two fish swimming in a circle",
+
+      matsyaOverview:
+        "This is a hand-painted Madhubani (Mithila) work in which <b>two fish swim</b> head to tail, <b>within a ring</b> of dotted and scalloped patterns. Bold double outlines, fine hatching, and vivid colors in red, blue, green, and orange fill the entire surface. The design carries a message of <b>harmony, continuity, and prosperity</b>.",
+
+      overviewHeading: "Overview",
+
+      contactText:
+        "<b>Browse</b> the collection, <b>share</b> your favorites, and <b>write</b> to us at",
+
+      visitAgain:
+        "New paintings are added regularly, so <b>visit again</b> soon.",
+
+      writingHubText: "Explore the Writing Hub:",
+
+      copyright:
+        "© 2027 Dr. Arti Jain, AjainCreations. All rights reserved.",
+
+      rights:
+        "All paintings, photographs, and text on this website are original works protected by copyright.",
+
+      restriction:
+        "No part of this site may be copied, reproduced, distributed, or used without prior written permission.",
+
+      permissions:
+        "For permissions and enquiries, contact"
+    }
+  };
+
+  const htmlTranslationKeys = new Set([
+    "intro1",
+    "intro2",
+    "intro3",
+    "mayurOverview",
+    "matsyaOverview",
+    "contactText",
+    "visitAgain"
+  ]);
+
+  function setLanguage(language) {
+    if (!Object.prototype.hasOwnProperty.call(translations, language)) {
+      language = "en";
+    }
+
+    const text = translations[language];
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+      const key = element.dataset.i18n;
+
+      if (!Object.prototype.hasOwnProperty.call(text, key)) {
+        return;
+      }
+
+      if (htmlTranslationKeys.has(key)) {
+        // HTML is limited to the fixed translations above.
+        element.innerHTML = text[key];
+      } else {
+        element.textContent = text[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (image) {
+      const key = image.dataset.i18nAlt;
+
+      if (Object.prototype.hasOwnProperty.call(text, key)) {
+        image.setAttribute("alt", text[key]);
+      }
+    });
+
+    document.title = text.pageTitle;
+
+    document.querySelector('meta[name="description"]')
+      .setAttribute("content", text.description);
+
+    document.querySelector('meta[property="og:title"]')
+      .setAttribute("content", text.pageTitle);
+
+    document.querySelector('meta[property="og:description"]')
+      .setAttribute("content", text.description);
+
+    document.getElementById("leftPane")
+      .setAttribute("aria-label", text.contentsLabel);
+
+    document.querySelectorAll("[data-language]").forEach(function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.language === language)
+      );
+    });
+
+    try {
+      localStorage.setItem("ajainArtGalleryLanguage", language);
+    } catch (error) {
+      // Language switching works without browser storage.
+    }
+  }
+
+  function openPainting(event, link, windowName) {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return true;
+    }
+
+    const paintingWindow = window.open(
+      link.href,
+      windowName,
+      "width=900,height=700,scrollbars=yes,resizable=yes"
+    );
+
+    if (paintingWindow) {
+      paintingWindow.opener = null;
+      paintingWindow.focus();
+      return false;
+    }
+
+    // Use the normal link if the popup is blocked.
+    return true;
+  }
+
+  document.querySelectorAll("[data-language]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      setLanguage(button.dataset.language);
+    });
+  });
+
+  let initialLanguage = "en";
+
+  try {
+    const savedLanguage = localStorage.getItem("ajainArtGalleryLanguage");
+
+    if (savedLanguage === "hi" || savedLanguage === "en") {
+      initialLanguage = savedLanguage;
+    }
+  } catch (error) {
+    // Default to English.
+  }
+
+  setLanguage(initialLanguage);
+</script>
 
 </body>
 </html>
